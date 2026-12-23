@@ -9,20 +9,35 @@
 
 ## Стек
 
-- Java
+- **Язык:** Java 21+ (или ваша версия JDK)
+- **Система сборки:** Gradle
+- **Зависимости:**
+  - `picocli` — разбор аргументов командной строки (CLI)
+  - `Jackson` (`jackson-databind`, `jackson-dataformat-yaml`) — чтение и парсинг JSON и YAML
+  - `JUnit 5` — модульное тестирование
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
-
 ```bash
 git clone https://github.com/kreplah/java-project-71.git
-cd java-project-71
+cd java-project-71/app
+./gradlew installDist
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+# Справка по командам и опциям
+./build/install/app/bin/app -h
+
+# Сравнение двух плоских JSON-файлов (формат stylish по умолчанию)
+./build/install/app/bin/app src/test/resources/file1.json src/test/resources/file2.json
+```
+
+## Демонстрация работы
+
+
+https://asciinema.org/a/Oy6g34p4QLRueF5K
 
 ---
 
