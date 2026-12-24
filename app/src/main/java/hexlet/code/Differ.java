@@ -1,15 +1,15 @@
 package hexlet.code;
 
+import hexlet.code.formatters.Formatter;
 import java.util.*;
-import java.util.ArrayList;
 
 public class Differ {
-    public static String generate(String filePath1, String filePath2) throws Exception {
+    public static String generate(String filePath1, String filePath2, String formatname)
+            throws Exception {
         var fileContent1 = Parser.parse(filePath1);
         var fileContent2 = Parser.parse(filePath2);
-        var resultMap = genDiff(fileContent1, fileContent2);
-        var resultList = parseDiff(resultMap);
-        var resultString = stringDiff(resultList);
+        var resultList = Formatter.chooseFormat(fileContent1, fileContent2, formatname);
+        var resultString = stringDiff(resultList, formatname);
         return resultString;
     }
 
@@ -54,41 +54,14 @@ public class Differ {
         return result;
     }
 
-    public static List<String> parseDiff(Map<String, Map<String, Object>> result) {
-        var listStr = new ArrayList<String>();
-        result.forEach(
-                (key, value) -> {
-                    String status = String.valueOf(value.get("status"));
-                    switch (status) {
-                        case "added":
-                            listStr.add("  + " + key + ": " + value.get("secondValue"));
-                            break;
-                        case "removed":
-                            listStr.add("  - " + key + ": " + value.get("firstValue"));
-                            break;
-                        case "unchanged":
-                            listStr.add("    " + key + ": " + value.get("firstValue"));
-                            break;
-                        case "changed":
-                            listStr.add("  - " + key + ": " + value.get("firstValue"));
-                            listStr.add("  + " + key + ": " + value.get("secondValue"));
-                            break;
-                        default:
-                            throw new RuntimeException("Unknown operation " + value.get("status"));
-                    }
-                });
-        return listStr;
-    }
-
-    public static String stringDiff(List<String> result) {
-        var str = new StringBuilder();
-        str.append("{\n");
-        result.forEach(
-                line -> {
-                    str.append(line);
-                    str.append("\n");
-                });
-        str.append("}");
-        return str.toString();
+    public static String stringDiff(List<String> result, String formatname) {
+        switch (formatname) {
+            case "plain":
+                return String.join("\n", result);
+            case "stylish":
+                return "{\n" + String.join("\n", result) + "\n}";
+            default:
+                throw new RuntimeException("Unknown formatname " + formatname);
+        }
     }
 }
