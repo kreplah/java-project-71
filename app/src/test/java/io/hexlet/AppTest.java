@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 public class AppTest {
     String filePath1;
@@ -130,7 +131,7 @@ public class AppTest {
     }
 
     @Test
-    public void testDifferOneFormatter() throws Exception {
+    public void testDifferOnePlain() throws Exception {
         formatname = "plain";
         var result =
                 """
@@ -151,7 +152,7 @@ public class AppTest {
     }
 
     @Test
-    public void testDifferThreeFormatter() throws Exception {
+    public void testDifferThreePlain() throws Exception {
         formatname = "plain";
         var result =
                 """
@@ -162,5 +163,136 @@ public class AppTest {
                  Property 'timeout' was updated. From 50 to 20
                  Property 'verbose' was added with value: true""";
         assertEquals(result, Differ.generate(filePath3, filePath4, formatname));
+    }
+
+    @Test
+    public void testDifferOneJson() throws Exception {
+        formatname = "json";
+        var result =
+                """
+                {
+                  "chars1" : {
+                    "firstValue" : [ "a", "b", "c" ],
+                    "secondValue" : [ "a", "b", "c" ],
+                    "status" : "unchanged"
+                  },
+                  "chars2" : {
+                    "firstValue" : [ "d", "e", "f" ],
+                    "secondValue" : false,
+                    "status" : "changed"
+                  },
+                  "checked" : {
+                    "firstValue" : false,
+                    "secondValue" : true,
+                    "status" : "changed"
+                  },
+                  "default" : {
+                    "firstValue" : null,
+                    "secondValue" : [ "value1", "value2" ],
+                    "status" : "changed"
+                  },
+                  "id" : {
+                    "firstValue" : 45,
+                    "secondValue" : null,
+                    "status" : "changed"
+                  },
+                  "key1" : {
+                    "firstValue" : "value1",
+                    "status" : "removed"
+                  },
+                  "key2" : {
+                    "secondValue" : "value2",
+                    "status" : "added"
+                  },
+                  "numbers1" : {
+                    "firstValue" : [ 1, 2, 3, 4 ],
+                    "secondValue" : [ 1, 2, 3, 4 ],
+                    "status" : "unchanged"
+                  },
+                  "numbers2" : {
+                    "firstValue" : [ 2, 3, 4, 5 ],
+                    "secondValue" : [ 22, 33, 44, 55 ],
+                    "status" : "changed"
+                  },
+                  "numbers3" : {
+                    "firstValue" : [ 3, 4, 5 ],
+                    "status" : "removed"
+                  },
+                  "numbers4" : {
+                    "secondValue" : [ 4, 5, 6 ],
+                    "status" : "added"
+                  },
+                  "obj1" : {
+                    "secondValue" : {
+                      "nestedKey" : "value",
+                      "isNested" : true
+                    },
+                    "status" : "added"
+                  },
+                  "setting1" : {
+                    "firstValue" : "Some value",
+                    "secondValue" : "Another value",
+                    "status" : "changed"
+                  },
+                  "setting2" : {
+                    "firstValue" : 200,
+                    "secondValue" : 300,
+                    "status" : "changed"
+                  },
+                  "setting3" : {
+                    "firstValue" : true,
+                    "secondValue" : "none",
+                    "status" : "changed"
+                  }
+                }""";
+
+        var mapper = new ObjectMapper();
+        assertEquals(
+                mapper.readTree(result),
+                mapper.readTree(Differ.generate(filePath1, filePath2, formatname)));
+    }
+
+    @Test
+    public void testDifferThreeJson() throws Exception {
+        formatname = "json";
+        var result =
+                """
+                {
+                  "debug" : {
+                    "secondValue" : null,
+                    "status" : "added"
+                  },
+                  "follow" : {
+                    "firstValue" : false,
+                    "status" : "removed"
+                  },
+                  "host" : {
+                    "firstValue" : "hexlet.io",
+                    "secondValue" : "hexlet.io",
+                    "status" : "unchanged"
+                  },
+                  "port" : {
+                    "secondValue" : 8080,
+                    "status" : "added"
+                  },
+                  "proxy" : {
+                    "firstValue" : "123.234.53.22",
+                    "status" : "removed"
+                  },
+                  "timeout" : {
+                    "firstValue" : 50,
+                    "secondValue" : 20,
+                    "status" : "changed"
+                  },
+                  "verbose" : {
+                    "secondValue" : true,
+                    "status" : "added"
+                  }
+                }""";
+
+        var mapper = new ObjectMapper();
+        assertEquals(
+                mapper.readTree(result),
+                mapper.readTree(Differ.generate(filePath3, filePath4, formatname)));
     }
 }

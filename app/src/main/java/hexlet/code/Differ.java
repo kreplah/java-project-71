@@ -8,9 +8,11 @@ public class Differ {
             throws Exception {
         var fileContent1 = Parser.parse(filePath1);
         var fileContent2 = Parser.parse(filePath2);
-        var resultList = Formatter.chooseFormat(fileContent1, fileContent2, formatname);
-        var resultString = stringDiff(resultList, formatname);
-        return resultString;
+        return Formatter.chooseFormat(fileContent1, fileContent2, formatname);
+    }
+
+    public static String generate(String filePath1, String filePath2) throws Exception {
+        return generate(filePath1, filePath2, "stylish");
     }
 
     public static Map<String, Map<String, Object>> genDiff(

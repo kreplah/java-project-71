@@ -4,9 +4,10 @@ import hexlet.code.Differ;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import tools.jackson.databind.ObjectMapper;
 
 public class Formatter {
-    public static List<String> chooseFormat(
+    public static String chooseFormat(
             Map<String, Object> filePath1, Map<String, Object> filePath2, String formatname) {
         switch (formatname) {
             case "stylish" -> {
@@ -15,11 +16,14 @@ public class Formatter {
             case "plain" -> {
                 return plainDiff(filePath1, filePath2);
             }
+            case "json" -> {
+                return jsonDiff(filePath1, filePath2);
+            }
             default -> throw new RuntimeException("Unknown formatname " + formatname);
         }
     }
 
-    public static List<String> stylishDiff(Map<String, Object> data1, Map<String, Object> data2) {
+    public static String stylishDiff(Map<String, Object> data1, Map<String, Object> data2) {
         var result =
                 Differ.genDiff(
                         data1,
@@ -46,10 +50,10 @@ public class Formatter {
                             throw new RuntimeException("Unknown operation " + value.get("status"));
                     }
                 });
-        return listStr;
+        return Differ.stringDiff(listStr, "stylish");
     }
 
-    public static List<String> plainDiff(Map<String, Object> data1, Map<String, Object> data2) {
+    public static String plainDiff(Map<String, Object> data1, Map<String, Object> data2) {
         var result =
                 Differ.genDiff(
                         data1,
@@ -83,7 +87,13 @@ public class Formatter {
                             throw new RuntimeException("Unknown operation " + value.get("status"));
                     }
                 });
-        return listStr;
+        return Differ.stringDiff(listStr, "plain");
+    }
+
+    public static String jsonDiff(Map<String, Object> data1, Map<String, Object> data2) {
+        var result = Differ.genDiff(data1, data2);
+        var objectMapper = new ObjectMapper();
+        return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(result);
     }
 
     public static Object stringify(Object obj) {
