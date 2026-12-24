@@ -2,6 +2,7 @@ plugins {
     id("java")
     application
     id("com.diffplug.spotless") version "8.1.0"
+    jacoco
 }
 
 group = "hexlet.code"
@@ -32,6 +33,29 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport) // формирование отчёта сразу после тестов
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true) // отчёт в браузере (app/build/reports/jacoco/test/html/index.html)
+    }
+}
+
+tasks.jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                minimum = "0.80".toBigDecimal() // минимальный порог покрытия (80%)
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification) // запуск  проверкb порога при ./gradlew check
 }
 
 application {
