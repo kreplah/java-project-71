@@ -1,29 +1,16 @@
 package hexlet.code;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 import java.util.ArrayList;
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
 
 public class Differ {
     public static String generate(String filePath1, String filePath2) throws Exception {
-        var fileContent1 = readSettings(filePath1);
-        var fileContent2 = readSettings(filePath2);
+        var fileContent1 = Parser.parse(filePath1);
+        var fileContent2 = Parser.parse(filePath2);
         var resultMap = genDiff(fileContent1, fileContent2);
         var resultList = parseDiff(resultMap);
         var resultString = stringDiff(resultList);
         return resultString;
-    }
-
-    public static Map<String, Object> readSettings(String filePath) throws IOException {
-        var path = Path.of(filePath).toAbsolutePath().normalize();
-        String content = Files.readString(path);
-        Map<String, Object> invoice =
-                new ObjectMapper().readValue(content, new TypeReference<>() {});
-        return invoice;
     }
 
     public static Map<String, Map<String, Object>> genDiff(
