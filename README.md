@@ -41,6 +41,7 @@ cd java-project-71/app
 
 https://asciinema.org/a/Oy6g34p4QLRueF5K
 https://asciinema.org/a/K5dMEUDenxGwk1eR
+https://asciinema.org/a/Wm6GwvXmglNbbmbd
 
 ---
 
