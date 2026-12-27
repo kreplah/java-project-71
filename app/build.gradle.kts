@@ -1,5 +1,4 @@
 plugins {
-    id("java")
     application
     id("com.diffplug.spotless") version "8.1.0"
     jacoco
