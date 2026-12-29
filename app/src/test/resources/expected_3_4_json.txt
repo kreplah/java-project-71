@@ -1,0 +1,32 @@
+{
+  "debug" : {
+    "secondValue" : null,
+    "status" : "added"
+  },
+  "follow" : {
+    "firstValue" : false,
+    "status" : "removed"
+  },
+  "host" : {
+    "firstValue" : "hexlet.io",
+    "secondValue" : "hexlet.io",
+    "status" : "unchanged"
+  },
+  "port" : {
+    "secondValue" : 8080,
+    "status" : "added"
+  },
+  "proxy" : {
+    "firstValue" : "123.234.53.22",
+    "status" : "removed"
+  },
+  "timeout" : {
+    "firstValue" : 50,
+    "secondValue" : 20,
+    "status" : "changed"
+  },
+  "verbose" : {
+    "secondValue" : true,
+    "status" : "added"
+  }
+}

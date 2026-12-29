@@ -1,0 +1,6 @@
+Property 'debug' was added with value: null
+Property 'follow' was removed
+Property 'port' was added with value: 8080
+Property 'proxy' was removed
+Property 'timeout' was updated. From 50 to 20
+Property 'verbose' was added with value: true

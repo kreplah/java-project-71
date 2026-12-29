@@ -1,0 +1,75 @@
+{
+  "chars1" : {
+    "firstValue" : [ "a", "b", "c" ],
+    "secondValue" : [ "a", "b", "c" ],
+    "status" : "unchanged"
+  },
+  "chars2" : {
+    "firstValue" : [ "d", "e", "f" ],
+    "secondValue" : false,
+    "status" : "changed"
+  },
+  "checked" : {
+    "firstValue" : false,
+    "secondValue" : true,
+    "status" : "changed"
+  },
+  "default" : {
+    "firstValue" : null,
+    "secondValue" : [ "value1", "value2" ],
+    "status" : "changed"
+  },
+  "id" : {
+    "firstValue" : 45,
+    "secondValue" : null,
+    "status" : "changed"
+  },
+  "key1" : {
+    "firstValue" : "value1",
+    "status" : "removed"
+  },
+  "key2" : {
+    "secondValue" : "value2",
+    "status" : "added"
+  },
+  "numbers1" : {
+    "firstValue" : [ 1, 2, 3, 4 ],
+    "secondValue" : [ 1, 2, 3, 4 ],
+    "status" : "unchanged"
+  },
+  "numbers2" : {
+    "firstValue" : [ 2, 3, 4, 5 ],
+    "secondValue" : [ 22, 33, 44, 55 ],
+    "status" : "changed"
+  },
+  "numbers3" : {
+    "firstValue" : [ 3, 4, 5 ],
+    "status" : "removed"
+  },
+  "numbers4" : {
+    "secondValue" : [ 4, 5, 6 ],
+    "status" : "added"
+  },
+  "obj1" : {
+    "secondValue" : {
+      "nestedKey" : "value",
+      "isNested" : true
+    },
+    "status" : "added"
+  },
+  "setting1" : {
+    "firstValue" : "Some value",
+    "secondValue" : "Another value",
+    "status" : "changed"
+  },
+  "setting2" : {
+    "firstValue" : 200,
+    "secondValue" : 300,
+    "status" : "changed"
+  },
+  "setting3" : {
+    "firstValue" : true,
+    "secondValue" : "none",
+    "status" : "changed"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  + debug: null
+  - follow: false
+    host: hexlet.io
+  + port: 8080
+  - proxy: 123.234.53.22
+  - timeout: 50
+  + timeout: 20
+  + verbose: true
+}
