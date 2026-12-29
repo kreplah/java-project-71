@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/kreplah/java-project-71/actions/workflows/ci.yml/badge.svg)](https://github.com/kreplah/java-project-71/actions/workflows/ci.yml)
 
-Консольная утилита, которая сравнивает два файла JSON или YAML по ключам первого уровня и выводит разницу в трёх форматах. Вы разбираете аргументы командной строки через picocli, читаете оба формата через Jackson и выносите каждый формат вывода в свой класс. Тесты на JUnit вы пишете сами, а сборка в GitHub Actions проверяет стиль и порог покрытия.
+Консольная утилита, которая сравнивает два файла JSON или YAML по ключам первого уровня и выводит разницу в трёх форматах - stylish, plain или json.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/java
 Как это должно работать: https://asciinema.org/a/NFIQgLVMu1ymFsqg4ESeOQeXi
